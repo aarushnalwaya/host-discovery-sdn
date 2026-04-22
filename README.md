@@ -124,7 +124,7 @@ ovs-ofctl -O OpenFlow13 dump-flows s2
 #### 🔹 Step 1: Normal Ping (Allowed)
 
 ```bash
-h1 ping -c 3 h3
+h1 ping -c 3 10.0.0.3
 ```
 
 ✔ Expected:
@@ -141,8 +141,8 @@ h1 ping -c 3 h3
 #### 🔹 Step 2: Block Traffic
 
 ```bash
-h1 iptables -A OUTPUT -d 10.0.0.3 -j DROP
-h1 ping -c 3 h3
+h1 sudo iptables -A OUTPUT -d 10.0.0.3 -j DROP
+h1 ping -c 3 10.0.0.3
 ```
 
 ✔ Expected:
@@ -159,8 +159,8 @@ h1 ping -c 3 h3
 #### 🔹 Step 3: Restore Traffic
 
 ```bash
-h1 iptables -F
-h1 ping -c 3 h3
+h1 sudo iptables -F
+h1 ping -c 3 10.0.0.3
 ```
 
 ✔ Expected:
